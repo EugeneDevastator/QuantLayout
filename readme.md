@@ -1,26 +1,3 @@
-#layouts update
-Layouts are fundamental.
-absolute positioning is disabled. (only relative to grid)
-font size is fundamental property of the grid.
-we can set font size as this:
-grid. set font size from number of screen lines.
-or set by nearest for pixel fonts for ex.
-you can have font def - with fixed sizes 18 24 32
-and then Grid.SetfontsizefromNearestLines(123) and of course it will pick smallest available.
-inner layout bounds are dictated by the outer one. 
-first one is dictated by screen size.
-
-overlaying is allowed,
-for ex. Grid.AddNewAsOverlay(priority = 10)
-
-
-# font definition:
-contains font loading info
-and valid sizes for it.
-
-
-Original doc:
-
 ## README — Quant Grid UI
 
 ### Concept
@@ -33,6 +10,43 @@ cell(w=8, h=4) → 8q wide, 4q tall → 128×64 px at quant=16
 ```
 
 Grid tracks a cursor and an occupied-cell set. You call `get` or `getrow`, get a `Cell` back, pass it to a draw function. That's it.
+
+---
+
+### Layout Model
+
+Layouts are fundamental. **Absolute positioning is disabled** — all positioning is relative to the grid.
+
+Layout bounds cascade: the first grid is constrained by screen size; every inner grid is constrained by its parent. 
+Overlaying is allowed — a grid can be placed as an overlay with explicit draw priority.
+
+```python
+g2 = Grid.AddNewAsOverlay(priority=10)
+```
+
+---
+
+### Font Size
+
+Font size is a fundamental property of the grid, not a per-element setting.
+
+A **font definition** contains:
+- Font loading info
+- A set of valid discrete sizes (e.g. `18, 24, 32`)
+
+You set font size by target line count — the grid picks the largest valid size that fits:
+
+```python
+g.SetFontSizeFromLines(n_lines)          # fit n lines into grid height
+g.SetFontSizeFromNearestLines(n_lines)   # pick nearest valid size from font def
+```
+
+Example: font def has sizes `[18, 24, 32]`, grid height fits 123 lines → picks smallest valid size that satisfies the constraint.
+
+Quant derives from font size:
+```
+quant = font_size / 2
+```
 
 ---
 
