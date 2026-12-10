@@ -1,3 +1,26 @@
+#layouts update
+Layouts are fundamental.
+absolute positioning is disabled. (only relative to grid)
+font size is fundamental property of the grid.
+we can set font size as this:
+grid. set font size from number of screen lines.
+or set by nearest for pixel fonts for ex.
+you can have font def - with fixed sizes 18 24 32
+and then Grid.SetfontsizefromNearestLines(123) and of course it will pick smallest available.
+inner layout bounds are dictated by the outer one. 
+first one is dictated by screen size.
+
+overlaying is allowed,
+for ex. Grid.AddNewAsOverlay(priority = 10)
+
+
+# font definition:
+contains font loading info
+and valid sizes for it.
+
+
+Original doc:
+
 ## README — Quant Grid UI
 
 ### Concept
